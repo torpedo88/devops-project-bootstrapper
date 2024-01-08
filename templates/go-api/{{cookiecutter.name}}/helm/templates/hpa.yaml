@@ -1,0 +1,27 @@
+{% raw %}{{- if .Values.autoscaling.enabled }}{% endraw %}
+
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {% raw %}{{ include "chart.fullname" . }}{% endraw %}
+
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {% raw %}{{ include "chart.fullname" . }}{% endraw %}
+
+  minReplicas: {% raw %}{{ .Values.autoscaling.minReplicas }}{% endraw %}
+
+  maxReplicas: {% raw %}{{ .Values.autoscaling.maxReplicas }}{% endraw %}
+
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {% raw %}{{ .Values.autoscaling.targetCPUUtilizationPercentage }}{% endraw %}
+
+{% raw %}{{- end }}{% endraw %}
+

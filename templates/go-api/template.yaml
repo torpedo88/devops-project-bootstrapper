@@ -1,0 +1,4 @@
+name: go-api
+description: Production-ready Go HTTP API service with Helm, CI, and Terraform
+language: go
+type: api

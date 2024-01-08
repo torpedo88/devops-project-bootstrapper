@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {% raw %}{{ include "chart.fullname" . }}{% endraw %}
+
+  labels:
+    app: {% raw %}{{ include "chart.fullname" . }}{% endraw %}
+
+spec:
+  replicas: {% raw %}{{ .Values.replicaCount }}{% endraw %}
+
+  selector:
+    matchLabels:
+      app: {% raw %}{{ include "chart.fullname" . }}{% endraw %}
+
+  template:
+    metadata:
+      labels:
+        app: {% raw %}{{ include "chart.fullname" . }}{% endraw %}
+
+    spec:
+      securityContext:
+        runAsNonRoot: {% raw %}{{ .Values.securityContext.runAsNonRoot }}{% endraw %}
+
+      containers:
+        - name: {{ project_name }}
+          image: "{% raw %}{{ .Values.image.repository }}:{{ .Values.image.tag }}{% endraw %}"
+          ports:
+            - name: http
+              containerPort: {{ port }}
+          livenessProbe: {% raw %}{{- toYaml .Values.livenessProbe | nindent 12 }}{% endraw %}
+
+          readinessProbe: {% raw %}{{- toYaml .Values.readinessProbe | nindent 12 }}{% endraw %}
+
+          resources: {% raw %}{{- toYaml .Values.resources | nindent 12 }}{% endraw %}
+
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
