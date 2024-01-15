@@ -1,0 +1,4 @@
+name: python-api
+description: Production-ready Python FastAPI service with Helm, CI, and Terraform
+language: python
+type: api
