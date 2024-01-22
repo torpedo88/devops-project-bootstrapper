@@ -1,0 +1,4 @@
+name: node-api
+description: Production-ready Node.js Express API service with Helm, CI, and Terraform
+language: node
+type: api
